@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Numerix — Decode Your Numbers</title>
+
+  <!-- Embedded favicon (gold "5") -->
+  <link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI2NCIgaGVpZ2h0PSI2NCIgdmlld0JveD0iMCAwIDY0IDY0Ij48cmVjdCB3aWR0aD0iNjQiIGhlaWdodD0iNjQiIHJ4PSIxMiIgZmlsbD0iI2ZmZmZmZiIvPjxjaXJjbGUgY3g9IjMyIiBjeT0iMzIiIHI9IjI4IiBmaWxsPSIjMGY3NjZlIiBvcGFjaXR5PSIwLjA2Ii8+PHRleHQgeD0iNTAlIiB5PSI1MCUiIGRvbWluYW50LWJhc2VsaW5lPSJtaWRkbGUiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJHZW9yZ2lhLCBzZXJpZiIgZm9udC1zaXplPSIzMiIgZmlsbD0iI2I1N2IyYiIgZm9udC13ZWlnaHQ9IjcwIj41PC90ZXh0Pjwvc3ZnPg==" type="image/svg+xml">
+
+  <style>
+    :root{
+      --green:#0f766e;
+      --gold:#b57b2b;
+      --muted:#6b7280;
+      --bg:#ffffff;
+      --card:#fbfbfb;
+    }
+    *{box-sizing:border-box}
+    body{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial; background:var(--bg); color:#0f172a; margin:0; -webkit-font-smoothing:antialiased}
+    .container{max-width:720px; margin:28px auto; padding:0 18px}
+    .topbar{border-bottom:1px solid rgba(15,23,42,0.06); background:linear-gradient(180deg,rgba(255,255,255,0.8),rgba(255,255,255,0.6))}
+    .brand{padding:18px 0; display:flex; flex-direction:column; align-items:flex-start}
+    .brand h1{margin:0; font-size:28px; color:var(--green); letter-spacing:0.6px}
+    .tag{margin:4px 0 0 0; color:var(--muted); font-size:13px}
+    .card{background:var(--card); border-radius:12px; padding:18px; box-shadow:0 6px 20px rgba(12,18,20,0.04); margin-top:18px}
+    .card h2{margin:0 0 8px 0; font-size:18px; color:#022c2a}
+    .intro{margin:0 0 12px 0; color:var(--muted)}
+    .label{display:block; margin-top:12px; font-size:13px; color:var(--muted)}
+    .input{width:100%; padding:10px 12px; margin-top:6px; border-radius:10px; border:1px solid rgba(15,23,42,0.06); font-size:15px}
+    .actions{margin-top:14px; display:flex; gap:10px; flex-wrap:wrap}
+    .btn{background:var(--green); color:white; border:none; padding:10px 14px; border-radius:10px; cursor:pointer; font-weight:600}
+    .btn.ghost{background:transparent; color:var(--green); border:1px solid rgba(15,23,42,0.06)}
+    .result-wrap{margin-top:18px; text-align:center; padding:16px; border-radius:10px; border:1px dashed rgba(11,20,18,0.04); background:linear-gradient(180deg, rgba(255,255,255,0.6), rgba(255,255,255,0.4))}
+    .result-label{margin:0; color:var(--muted); font-size:13px}
+    .result{font-size:72px; font-weight:800; color:var(--gold); margin-top:8px; font-family:Georgia, 'Times New Roman', Times, serif; display:inline-block; padding:14px 22px; border-radius:14px; box-shadow:0 8px 30px rgba(181,123,43,0.12)}
+    .pop{animation:pop .45s cubic-bezier(.2,.9,.2,1)}
+    @keyframes pop{0%{transform:scale(.85); opacity:0}50%{transform:scale(1.06); opacity:1}100%{transform:scale(1); opacity:1}}
+    .note{margin-top:10px; color:var(--muted); font-size:13px}
+    .footer{margin:36px 0; text-align:center; color:var(--green); font-size:13px; opacity:0.9}
+    /* responsive */
+    @media (max-width:520px){
+      .result{font-size:56px; padding:10px 16px}
+      .brand h1{font-size:22px}
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="container">
+      <div class="brand">
+        <h1>Numerix</h1>
+        <p class="tag"><em>Decode Your Numbers</em></p>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="card" role="region" aria-labelledby="cardTitle">
+      <h2 id="cardTitle">Numerology — Life Path Calculator</h2>
+      <p class="intro">Enter your name and date of birth. Click <strong>Calculate</strong> to reveal your Life Path Number.</p>
+
+      <label class="label" for="name">Full name</label>
+      <input id="name" class="input" placeholder="Your full name" aria-label="Full name" />
+
+      <label class="label" for="dob">Date of Birth</label>
+      <input id="dob" class="input" type="date" aria-label="Date of birth" />
+
+      <div class="actions">
+        <button id="calc" class="btn" aria-controls="resultWrap">Calculate</button>
+        <button id="reset" class="btn ghost">Reset</button>
+      </div>
+
+      <div id="resultWrap" class="result-wrap" aria-live="polite" hidden>
+        <p class="result-label">Your Life Path Number</p>
+        <div id="result" class="result" role="status">-</div>
+      </div>
+
+      <p class="note">This is the basic Numerix calculator — currently shows only the Life Path Number.</p>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>Made with ❤️ by Numerix</p>
+  </footer>
+
+<script>
+// Simple Life Path calculation (reduce all DOB digits to single number 1-9)
+function sumDigits(n){
+  return String(n).split('').reduce((s,d)=>s+Number(d),0);
+}
+function reduceNumber(n){
+  n = Math.abs(Number(n)||0);
+  while(n>9){
+    n = sumDigits(n);
+  }
+  return n;
+}
+function lifePathFromDOB(dobStr){
+  if(!dobStr) return null;
+  // dobStr like 1990-05-23
+  const parts = dobStr.split('-');
+  if(parts.length !== 3) return null;
+  const y = parts[0], m = parts[1], d = parts[2];
+  const digits = (y+m+d).replace(/[^0-9]/g,'');
+  let sum = 0;
+  for(const ch of digits) sum += Number(ch);
+  return reduceNumber(sum);
+}
+
+document.getElementById('calc').addEventListener('click', ()=>{
+  const name = document.getElementById('name').value.trim();
+  const dob = document.getElementById('dob').value;
+  const resultWrap = document.getElementById('resultWrap');
+  const resultEl = document.getElementById('result');
+  if(!dob){
+    alert('Please enter your date of birth.');
+    return;
+  }
+  const lp = lifePathFromDOB(dob);
+  if(lp === null){
+    alert('Invalid date. Use the date-picker.');
+    return;
+  }
+  resultEl.textContent = lp;
+  resultWrap.hidden = false;
+  resultEl.classList.remove('pop');
+  void resultEl.offsetWidth;
+  resultEl.classList.add('pop');
+});
+
+document.getElementById('reset').addEventListener('click', ()=>{
+  document.getElementById('name').value = '';
+  document.getElementById('dob').value = '';
+  document.getElementById('resultWrap').hidden = true;
+});
+</script>
+
+</body>
+</html>
